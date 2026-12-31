@@ -86,6 +86,10 @@ class TestAPI(unittest.TestCase):
 
         fav = self.app.get("/favicon.svg")
         self.assertEqual(fav.status_code, 200)
+        og = self.app.get("/og-image.svg")
+        self.assertEqual(og.status_code, 200)
+        self.assertIn(b"TURNITOUT STUDIO", og.data)
+        self.assertIn(b"og-image.svg", idx.data)
         mf = self.app.get("/site.webmanifest")
         self.assertEqual(mf.status_code, 200)
 

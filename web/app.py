@@ -126,6 +126,42 @@ def favicon_svg():
     return Response(svg, mimetype="image/svg+xml")
 
 
+@app.route("/og-image.svg")
+def og_image_svg():
+    """Serves 1200x630 OpenGraph / Twitter Card social preview image."""
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">'
+        '<defs>'
+        '<linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0%" stop-color="#0B0F19"/>'
+        '<stop offset="100%" stop-color="#111827"/>'
+        '</linearGradient>'
+        '<linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#818CF8"/>'
+        '<stop offset="100%" stop-color="#34D399"/>'
+        '</linearGradient>'
+        '</defs>'
+        '<rect width="1200" height="630" fill="url(#bg)"/>'
+        '<rect x="56" y="56" width="1088" height="518" rx="28" fill="#0F172A" stroke="#334155" stroke-width="2"/>'
+        '<rect x="96" y="104" width="210" height="36" rx="18" fill="#1E293B" stroke="#4F46E5" stroke-width="1.5"/>'
+        '<text x="201" y="127" text-anchor="middle" fill="#A5B4FC" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">TURNITOUT STUDIO</text>'
+        '<text x="96" y="218" fill="#F8FAFC" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-size="56" font-weight="800">Editorial-Grade Human Writing</text>'
+        '<text x="96" y="284" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="500">0.0% AI Detection  •  0 Winnowing Matches  •  100% Layout Shield</text>'
+        '<rect x="96" y="346" width="310" height="110" rx="16" fill="#111827" stroke="#334155"/>'
+        '<text x="122" y="388" fill="#34D399" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Word (.docx) Preserver</text>'
+        '<text x="122" y="424" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="17">Fonts, tables &amp; footnotes intact</text>'
+        '<rect x="434" y="346" width="310" height="110" rx="16" fill="#111827" stroke="#334155"/>'
+        '<text x="460" y="388" fill="#818CF8" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">LaTeX &amp; Math Shield</text>'
+        '<text x="460" y="424" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="17">Protects $...$, \\section &amp; \\cite</text>'
+        '<rect x="772" y="346" width="332" height="110" rx="16" fill="#111827" stroke="#334155"/>'
+        '<text x="798" y="388" fill="#60A5FA" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Karp-Rabin Winnowing</text>'
+        '<text x="798" y="424" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="17">Breaks 8-word chains cleanly</text>'
+        '<text x="96" y="528" fill="#818CF8" font-family="JetBrains Mono,monospace" font-size="22" font-weight="600">https://turnitout-ai.vercel.app</text>'
+        '</svg>'
+    )
+    return Response(svg, mimetype="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.route("/site.webmanifest")
 def site_manifest():
     """Serves PWA Web App Manifest for SEO and mobile installability."""
@@ -374,14 +410,14 @@ def ads_txt():
 @app.route("/privacy-policy")
 def privacy_policy():
     """Renders legally compliant privacy policy required by Google AdSense."""
-    return render_template("privacy.html", google_adsense_id=GOOGLE_ADSENSE_ID)
+    return render_template("privacy.html", google_adsense_id=GOOGLE_ADSENSE_ID, site_url=SITE_URL)
 
 
 @app.route("/terms")
 @app.route("/terms-of-service")
 def terms_of_service():
     """Renders Terms of Service."""
-    return render_template("terms.html")
+    return render_template("terms.html", site_url=SITE_URL)
 
 
 @app.route("/api/ads/click", methods=["GET", "POST"])
