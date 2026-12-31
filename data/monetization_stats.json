@@ -1,12 +1,12 @@
 {
-  "total_impressions": 1522,
+  "total_impressions": 1576,
   "total_clicks": 70,
   "ecpm_usd": 15.8,
-  "estimated_earnings_usd": 76.55,
+  "estimated_earnings_usd": 77.4,
   "pro_subscriptions_sold": 3,
   "pro_subscription_revenue_usd": 29.97,
-  "total_revenue_usd": 106.52,
-  "last_updated": 1798697810.2675462,
+  "total_revenue_usd": 107.37,
+  "last_updated": 1798734415.775442,
   "payout_status": "Ready for Withdrawal ($50 Min)",
   "payout_method": "Stripe / PayPal"
 }

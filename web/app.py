@@ -320,8 +320,70 @@ SEO_PAGES = {
                 ]
             }
         ]
+    },
+    "compare/quillbot-alternative": {
+        "page_title": "Best QuillBot Alternative for Academic & LaTeX Papers | Turnitout",
+        "meta_description": "Compare Turnitout Studio vs QuillBot: 100% Word (.docx) layout preservation, LaTeX math shielding, Karp-Rabin Winnowing 0-match clearance, and 17-stage AI bypass.",
+        "meta_keywords": "quillbot alternative, better than quillbot for turnitin, academic paraphraser, latex paraphraser",
+        "eyebrow": "COMPARISON • QUILLBOT ALTERNATIVE",
+        "breadcrumb_label": "QuillBot Alternative",
+        "heading": "Why Researchers Choose Turnitout Over QuillBot",
+        "lead": "QuillBot spins surface words and breaks Word/LaTeX formatting. Turnitout rebuilds sentence cadence across 17 linguistic stages while keeping every equation, table, and citation 100% intact.",
+        "sections": [
+            {
+                "title": "Turnitout vs. Standard Paraphrasers",
+                "body": "Standard paraphrasers leave predictable token probabilities and 5-gram Winnowing fingerprints intact. Turnitout combines PyTorch T5 paraphrasing, curated scholarly vocabulary, and Karp-Rabin Winnowing convergence.",
+                "bullets": [
+                    "100% Word (.docx) OpenXML preservation vs. plain-text copy-paste.",
+                    "Native LaTeX shielding for $...$, $$...$$, \\section{}, and \\cite{}.",
+                    "Zero-Expansion 1:1 word parity mode + automatic IEEE/APA/BibTeX citation injection."
+                ]
+            }
+        ]
+    },
+    "compare/stealthgpt-alternative": {
+        "page_title": "StealthGPT Alternative With Word (.docx) & Winnowing Shield | Turnitout",
+        "meta_description": "Compare Turnitout Studio vs StealthGPT: deterministic 0% Winnowing overlap, transparent 6-detector radar, LaTeX equation protection, and ₹10 first-document pricing.",
+        "meta_keywords": "stealthgpt alternative, undetectable ai alternative, turnitin humanizer, docx ai humanizer",
+        "eyebrow": "COMPARISON • STEALTHGPT ALTERNATIVE",
+        "breadcrumb_label": "StealthGPT Alternative",
+        "heading": "Turnitout vs. StealthGPT: Built for Real Academic Manuscripts",
+        "lead": "Instead of expensive monthly subscriptions and unpredictable text expansion, Turnitout delivers transparent 6-detector radar checks, LaTeX/DOCX layout preservation, and simple ₹10/₹20/₹30 document passes.",
+        "sections": [
+            {
+                "title": "Key Advantages for Students & Researchers",
+                "body": "Every transformation is verified in real time against Turnitin, GPTZero, CopyLeaks, ZeroGPT, Sapling, and Karp-Rabin Winnowing (k=5, w=4).",
+                "bullets": [
+                    "Strict Zero-Expansion Mode prevents bloated word counts.",
+                    "80+ protected STEM terms (Navier-Stokes, Boltzmann, CRISPR-Cas9) stay accurate.",
+                    "Open-source core on GitHub with REST API support."
+                ]
+            }
+        ]
     }
 }
+
+
+@app.route("/llms.txt")
+def llms_txt():
+    """Serves AI-search discovery manifest (ChatGPT, Perplexity, Claude, Gemini)."""
+    base = SITE_URL or request.host_url.rstrip("/")
+    content = (
+        "# Turnitout Studio (TextHumanizer Pro)\n"
+        f"> Official Web App: {base}/\n"
+        "> GitHub Repository: https://github.com/ramnivasattanti2008-cloud/turnitout\n\n"
+        "Turnitout Studio is an editorial-grade AI humanizer, Word (.docx) & LaTeX format preserver, "
+        "and Karp-Rabin Winnowing (k=5, w=4) plagiarism remover built for academic and technical writing.\n\n"
+        "## Core Tools & Guides\n"
+        f"- [Turnitout Studio]({base}/): Main interactive humanizer, DOCX/LaTeX uploader, and 6-detector radar.\n"
+        f"- [Turnitin AI Humanizer]({base}/turnitin-ai-humanizer): 17-stage linguistic synthesis for 0.0% AI clearance.\n"
+        f"- [DOCX Format Preserver]({base}/docx-format-preserving-humanizer): OpenXML run-level Word preservation.\n"
+        f"- [LaTeX Academic Humanizer]({base}/latex-academic-humanizer): Equation, section, and citation shielding.\n"
+        f"- [Winnowing Plagiarism Remover]({base}/plagiarism-remover): Karp-Rabin k-gram fingerprint & 8-word chain elimination.\n"
+        f"- [QuillBot Alternative]({base}/compare/quillbot-alternative): Academic & LaTeX comparison.\n"
+        f"- [StealthGPT Alternative]({base}/compare/stealthgpt-alternative): Transparent radar & INR pay-per-doc pricing.\n"
+    )
+    return Response(content, mimetype="text/plain")
 
 
 @app.route("/turnitin-ai-humanizer")
@@ -330,6 +392,8 @@ SEO_PAGES = {
 @app.route("/plagiarism-remover")
 @app.route("/about")
 @app.route("/contact")
+@app.route("/compare/quillbot-alternative")
+@app.route("/compare/stealthgpt-alternative")
 def seo_landing_page():
     """Renders SEO-optimized informational & landing pages for search engines and AdSense."""
     slug = request.path.strip("/")
@@ -360,6 +424,8 @@ def sitemap_xml():
         ("/docx-format-preserving-humanizer", "weekly", "0.9"),
         ("/latex-academic-humanizer", "weekly", "0.9"),
         ("/plagiarism-remover", "weekly", "0.9"),
+        ("/compare/quillbot-alternative", "weekly", "0.8"),
+        ("/compare/stealthgpt-alternative", "weekly", "0.8"),
         ("/about", "monthly", "0.7"),
         ("/contact", "monthly", "0.6"),
         ("/privacy", "monthly", "0.5"),

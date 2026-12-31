@@ -441,8 +441,11 @@ class TextAnalyzer:
 
             final_score = round(min(99.0, max(0.0, score)), 1)
 
-            # Risk classification
-            if matched_plag_phrases and (len(matched_plag_phrases) >= 2 or len(words) < 14):
+            # Risk classification (AI clichés/markers with score >= 60 take precedence as high AI risk)
+            if final_score >= 60.0 and (markers_found or ai_words_in_sent or not matched_plag_phrases):
+                risk = "high"
+                high_risk_count += 1
+            elif matched_plag_phrases and (len(matched_plag_phrases) >= 2 or len(words) < 14):
                 risk = "plag"
                 plag_count += 1
             elif final_score >= 60.0:

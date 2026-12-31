@@ -65,6 +65,9 @@ class TestAPI(unittest.TestCase):
             "/plagiarism-remover",
             "/about",
             "/contact",
+            "/compare/quillbot-alternative",
+            "/compare/stealthgpt-alternative",
+            "/llms.txt",
             "/privacy",
             "/terms",
         ]:

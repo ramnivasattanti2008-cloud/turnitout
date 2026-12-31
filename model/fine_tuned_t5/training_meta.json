@@ -1,25 +1,37 @@
 {
   "base_model": "google-t5/t5-small",
-  "samples_trained": 72,
-  "val_samples": 8,
-  "epochs": 1,
-  "total_steps": 9,
-  "final_train_loss": 0.3149,
-  "final_val_loss": 0.4508,
-  "best_val_loss": 0.4508,
-  "perplexity": 1.57,
-  "elapsed_seconds": 93.36,
+  "samples_trained": 225,
+  "val_samples": 25,
+  "epochs": 3,
+  "total_steps": 87,
+  "final_train_loss": 0.5005,
+  "final_val_loss": 0.3778,
+  "best_val_loss": 0.3778,
+  "perplexity": 1.46,
+  "elapsed_seconds": 1364.83,
   "device": "cpu",
   "threads": 12,
   "epoch_history": [
     {
       "epoch": 1,
-      "train_loss": 0.3149,
-      "val_loss": 0.4508,
-      "perplexity": 1.57
+      "train_loss": 0.5193,
+      "val_loss": 0.3785,
+      "perplexity": 1.46
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5033,
+      "val_loss": 0.3779,
+      "perplexity": 1.46
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5005,
+      "val_loss": 0.3778,
+      "perplexity": 1.46
     }
   ],
   "sample_inference_test": "Deep learning algorithms delve into massive datasets.",
-  "timestamp": "2026-11-25T17:17:26Z",
+  "timestamp": "2026-12-31T21:49:07Z",
   "status": "production_fine_tuned_ready"
 }

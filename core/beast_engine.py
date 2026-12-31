@@ -268,7 +268,7 @@ class BeastEngine:
         after_ai = self.analyzer.compute_ai_score(humanized_full)
         plag_report = self.analyzer.check_plagiarism_similarity(clean_input, humanized_full)
 
-        # Secondary Source-Aware Convergence Guarantee: eliminate ANY surviving Winnowing hash or residual 4-gram
+        # Secondary Source-Aware Convergence Guarantee: eliminate ANY surviving Winnowing hash, 4-gram, or AI signature
         for _pass in range(3):
             win_matches = plag_report.get("winnowing", {}).get("matching_fingerprints", 0)
             if (
@@ -277,6 +277,32 @@ class BeastEngine:
                 and win_matches == 0
             ):
                 break
+            if after_ai["ai_probability"] > 5.0:
+                humanized_full = FormatPreserver.process_and_reconstruct(
+                    humanized_full,
+                    lambda t: " ".join(
+                        self.syntax.inject_burstiness(
+                            split_sentences(
+                                self.cleaner.clean(
+                                    self.turnitout.process_paragraph(
+                                        t,
+                                        intensity=min(0.95, intensity + 0.10),
+                                        zero_expansion=zero_expansion,
+                                        options=options
+                                    )
+                                )
+                            ),
+                            target_ratio=1.6
+                        )
+                    ) if not zero_expansion else self.cleaner.clean(
+                        self.turnitout.process_paragraph(
+                            t,
+                            intensity=min(0.95, intensity + 0.10),
+                            zero_expansion=True,
+                            options=options
+                        )
+                    )
+                )
             humanized_full = FormatPreserver.process_and_reconstruct(
                 humanized_full,
                 lambda t: self.optimizer.disrupt_verbatim_ngrams(
@@ -284,7 +310,7 @@ class BeastEngine:
                     t,
                     n=4,
                     preserve_keywords=set(preserve_keywords or []),
-                    max_passes=5,
+                    max_passes=10,
                     zero_expansion=zero_expansion
                 )
             )

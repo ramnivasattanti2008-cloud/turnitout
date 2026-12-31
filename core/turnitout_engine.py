@@ -105,7 +105,7 @@ class TurnitoutEngine:
                 "By comparison,", "Paradoxically,", "Counterintuitively,"
             ],
             "cause_effect": [
-                "Consequently,", "As a direct result,", "Accordingly,",
+                "As a direct result,", "Accordingly,",
                 "For this reason,", "On account of this,"
             ],
             "clarification": [
@@ -208,9 +208,9 @@ class TurnitoutEngine:
 
         # 15 Discourse Marker Rotation Families (GodGuide Stage G — anti-repetition)
         self.discourse_markers = {
-            "However": ["Nevertheless", "Nonetheless", "On the other hand", "That said", "Be that as it may"],
-            "Therefore": ["Consequently", "Hence", "As a result", "It follows that", "Accordingly"],
-            "Moreover": ["Further", "In addition", "Additionally", "What is more", "Beyond this"],
+            "However": ["Even so", "Still", "On the other hand", "That said", "Be that as it may"],
+            "Therefore": ["Hence", "As a result", "It follows that", "Accordingly"],
+            "Moreover": ["Further", "In addition", "What is more", "Beyond this"],
             "Although": ["Even though", "Despite the fact that", "Notwithstanding", "While it is true that", "Granted that"],
             "Thus": ["Hence", "Accordingly", "As such", "In this manner", "By this means"],
             "Indeed": ["In fact", "Certainly", "As a matter of fact", "To be sure", "Without question"],
