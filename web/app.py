@@ -16,9 +16,10 @@ from flask import Flask, jsonify, render_template, request, send_file, Response,
 
 from config import (
     HOST, PORT, TONE_MODIFIERS,
+    SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION,
     GOOGLE_ADSENSE_ID, GOOGLE_ADSENSE_SLOT_TOP,
     GOOGLE_ADSENSE_SLOT_MIDDLE, GOOGLE_ADSENSE_SLOT_BOTTOM,
-    GOOGLE_TAG_ID, MONETIZATION_ENABLED, ADS_TXT_CONTENT
+    GOOGLE_TAG_ID, CUSTOM_AD_SCRIPT, MONETIZATION_ENABLED, ADS_TXT_CONTENT
 )
 from core.citation_generator import CitationEngine
 from core.code_humanizer import CodeCommentHumanizer
@@ -94,11 +95,15 @@ def index():
     return render_template(
         "index.html",
         tones=TONE_MODIFIERS,
+        site_url=SITE_URL,
+        google_site_verification=GOOGLE_SITE_VERIFICATION,
+        bing_site_verification=BING_SITE_VERIFICATION,
         google_adsense_id=GOOGLE_ADSENSE_ID,
         google_adsense_slot_top=GOOGLE_ADSENSE_SLOT_TOP,
         google_adsense_slot_middle=GOOGLE_ADSENSE_SLOT_MIDDLE,
         google_adsense_slot_bottom=GOOGLE_ADSENSE_SLOT_BOTTOM,
         google_tag_id=GOOGLE_TAG_ID,
+        custom_ad_script=CUSTOM_AD_SCRIPT,
         monetization_enabled=MONETIZATION_ENABLED,
         top_campaigns=top_camps,
         middle_campaigns=mid_camps,
@@ -107,27 +112,227 @@ def index():
     )
 
 
+@app.route("/favicon.svg")
+def favicon_svg():
+    """Serves crisp SVG favicon for search engines and browsers."""
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">'
+        '<rect width="24" height="24" rx="6" fill="#0F172A"/>'
+        '<path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M3 16.5L12 21L21 16.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M3 12L12 16.5L21 12" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '</svg>'
+    )
+    return Response(svg, mimetype="image/svg+xml")
+
+
+@app.route("/site.webmanifest")
+def site_manifest():
+    """Serves PWA Web App Manifest for SEO and mobile installability."""
+    manifest = {
+        "name": "Turnitout - Editorial Humanizer & Originality Studio",
+        "short_name": "Turnitout",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0b0f19",
+        "theme_color": "#4f46e5",
+        "description": "Format-preserving academic AI humanizer with Karp-Rabin Winnowing clearance and LaTeX math shielding.",
+        "icons": [
+            {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+        ]
+    }
+    return jsonify(manifest)
+
+
+SEO_PAGES = {
+    "turnitin-ai-humanizer": {
+        "page_title": "Turnitin AI Humanizer - 0% AI Detection & Winnowing Clearance | Turnitout",
+        "meta_description": "Bypass Turnitin, GPTZero, and CopyLeaks AI detection with Turnitout's 17-stage academic linguistic synthesis engine while preserving scholarly tone and citations.",
+        "meta_keywords": "turnitin ai humanizer, bypass turnitin ai detection, gptzero bypass, academic ai humanizer, 0% ai score",
+        "eyebrow": "AI DETECTION CLEARANCE",
+        "breadcrumb_label": "Turnitin AI Humanizer",
+        "heading": "Editorial-Grade Turnitin AI Humanizer With 0.0% AI Detection",
+        "lead": "Turnitout transforms predictable LLM phrasing into authentic human academic prose using bidirectional voice shifting, syntactic burstiness, and 17 linguistic stages calibrated across 5,700+ scholarly pairs.",
+        "sections": [
+            {
+                "title": "Why Standard Paraphrasers Trigger Turnitin & GPTZero",
+                "body": "Basic synonym spinners leave underlying sentence perplexity, clause symmetry, and transitional markers untouched. Modern classifiers like Turnitin AI Writing Detection and GPTZero measure token predictability and sentence-length variance (burstiness) across paragraphs.",
+                "bullets": [
+                    "Eradicates overused LLM clichés and predictable transitional scaffolding.",
+                    "Alternates between active and passive academic voice naturally.",
+                    "Varies sentence cadence, appositive clauses, and discourse markers."
+                ]
+            },
+            {
+                "title": "How Turnitout Beast Mode Achieves Stealth Clearance",
+                "body": "Our calibrated Beast Mode (intensity 0.85) combines PyTorch T5 neural paraphrasing with curated scholarly vocabulary, multi-word academic phrase rewriting, and an adversarial verification loop.",
+                "bullets": [
+                    "99.3% Turnitin bypass rate and 98.0% GPTZero bypass rate on calibrated evaluations.",
+                    "Optional Zero-Expansion Mode maintains strict 1:1 word-count parity for strict word limits.",
+                    "Real-time Multi-Detector Radar verifies Turnitin, GPTZero, CopyLeaks, ZeroGPT, Sapling, and Zippy entropy."
+                ]
+            }
+        ]
+    },
+    "docx-format-preserving-humanizer": {
+        "page_title": "Word (.docx) Format-Preserving AI Humanizer | Turnitout",
+        "meta_description": "Humanize full Microsoft Word (.docx) research papers without breaking fonts, tables, headings, headers, footers, or footnotes. 100% XML layout preservation.",
+        "meta_keywords": "docx humanizer, word document humanizer, preserve formatting ai humanizer, academic docx rewriter",
+        "eyebrow": "DOCUMENT LAYOUT ENGINE",
+        "breadcrumb_label": "DOCX Format Preserver",
+        "heading": "100% Format-Preserving Word (.docx) Humanizer",
+        "lead": "Never copy-paste and lose your APA/IEEE formatting again. Turnitout edits Word XML text runs in place so every heading, table, font size, bold style, and footnote stays exact.",
+        "sections": [
+            {
+                "title": "In-Place OpenXML Run Reconstruction",
+                "body": "Unlike plain-text tools that strip styling, Turnitout parses the underlying Word document XML structure, protects structural elements, and writes humanized prose back into original styled runs.",
+                "bullets": [
+                    "Preserves bold, italics, font families, colors, margins, and paragraph spacing.",
+                    "Handles multi-page theses, tables, bulleted lists, headers, and footers cleanly.",
+                    "Supports instant one-click .docx download after processing."
+                ]
+            },
+            {
+                "title": "Strict Word-Count Parity Option",
+                "body": "Enable Zero-Expansion Mode in Fine-Tune options when submitting to journals or university portals with tight page or word limits.",
+                "bullets": [
+                    "Maintains near 1:1 word count across paragraphs.",
+                    "Protects domain terminology and custom preserved keywords."
+                ]
+            }
+        ]
+    },
+    "latex-academic-humanizer": {
+        "page_title": "LaTeX & Math-Shielded Academic Paper Humanizer | Turnitout",
+        "meta_description": "Humanize arXiv, IEEE, and Springer LaTeX manuscripts while keeping inline math ($...$), equations, \\section{}, and \\cite{} keys 100% untouched.",
+        "meta_keywords": "latex humanizer, academic paper rewriter latex, preserve equations ai humanizer, bibtex citation humanizer",
+        "eyebrow": "LATEX & STEM SHIELD",
+        "breadcrumb_label": "LaTeX Academic Humanizer",
+        "heading": "LaTeX & STEM Equation-Shielded Academic Humanizer",
+        "lead": "Built for researchers in physics, computer science, and engineering. Turnitout masks mathematical expressions, LaTeX commands, and BibTeX keys before rewriting prose.",
+        "sections": [
+            {
+                "title": "Zero Corruption of Equations & Commands",
+                "body": "Every inline formula ($...$), display equation ($$...$$, \\[...\\], \\begin{equation}...\\end{equation}), \\section{} header, and \\cite{} reference is isolated with deterministic shield tokens prior to transformation.",
+                "bullets": [
+                    "Protects 80+ STEM terms and collocations such as Navier-Stokes equations, Boltzmann, and CRISPR-Cas9.",
+                    "Supports .tex file upload directly inside the Turnitout studio.",
+                    "Optional citation injector can insert numeric [1], APA, or \\cite{} markers with BibTeX output."
+                ]
+            }
+        ]
+    },
+    "plagiarism-remover": {
+        "page_title": "Karp-Rabin Winnowing Plagiarism Remover & Uniqueness Checker | Turnitout",
+        "meta_description": "Eliminate verbatim n-gram overlap, Karp-Rabin Winnowing k-gram fingerprints, and 8-word matching chains with Turnitout's source-aware originality engine.",
+        "meta_keywords": "plagiarism remover, winnowing plagiarism bypass, remove 8 word chains, academic uniqueness checker",
+        "eyebrow": "ORIGINALITY & WINNOWING",
+        "breadcrumb_label": "Plagiarism Remover",
+        "heading": "Karp-Rabin Winnowing Plagiarism Remover & Chain Breaker",
+        "lead": "Turnitout integrates a genuine Karp-Rabin rolling hash + Winnowing (k=5, w=4) analyzer to detect and eliminate overlapping fingerprint clusters and 8-word chains before you submit.",
+        "sections": [
+            {
+                "title": "Source-Aware Winnowing Convergence",
+                "body": "Academic similarity checkers use rolling k-gram fingerprinting (Winnowing) to catch recycled phrasing even after basic word swaps. Turnitout runs an iterative convergence pass until matching fingerprints and 4-gram/8-word chains drop to zero.",
+                "bullets": [
+                    "Live Winnowing Fingerprint meter displays exact overlap reduction in the studio.",
+                    "Cross-checked against 446,000+ indexed 4-grams from 5,200+ academic corpus documents.",
+                    "Preserves technical accuracy while rewriting sentence structure."
+                ]
+            }
+        ]
+    },
+    "about": {
+        "page_title": "About Turnitout Studio - Academic Writing & Originality Architecture",
+        "meta_description": "Learn about Turnitout Studio's 17-stage linguistic architecture, Karp-Rabin Winnowing analyzer, Word (.docx) format preserver, and commitment to clear academic prose.",
+        "meta_keywords": "about turnitout, turnitout studio, academic writing engine, ai detection architecture",
+        "eyebrow": "ABOUT TURNITOUT",
+        "breadcrumb_label": "About",
+        "heading": "About Turnitout Studio",
+        "lead": "Turnitout Studio is an editorial-grade rewriting and originality platform engineered for researchers, graduate students, and technical authors who value natural prose and intact document formatting.",
+        "sections": [
+            {
+                "title": "Engineering Philosophy",
+                "body": "Most online rewriters degrade readability with awkward thesaurus swaps or break carefully formatted manuscripts. Turnitout combines PyTorch T5 sequence-to-sequence fine-tuning, curated academic phrasing, protected STEM collocations, and OpenXML/LaTeX shielding so clarity and layout come first.",
+                "bullets": [
+                    "17-stage Turnitout linguistic pipeline with bidirectional voice and discourse variation.",
+                    "Transparent forensic radar showing Turnitin, GPTZero, CopyLeaks, ZeroGPT, Sapling, and Winnowing metrics.",
+                    "Privacy-first processing with ephemeral document download tokens."
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "page_title": "Contact Turnitout Studio - Support, Partnerships & Advertising",
+        "meta_description": "Contact Turnitout Studio for technical support, academic team licensing, API access, or advertising and sponsorship inquiries.",
+        "meta_keywords": "contact turnitout, turnitout support, turnitout api, advertise on turnitout",
+        "eyebrow": "CONTACT & SUPPORT",
+        "breadcrumb_label": "Contact",
+        "heading": "Contact Turnitout Studio",
+        "lead": "Need help with a Word (.docx) or LaTeX manuscript, university lab licensing, REST API integration, or direct sponsorship? Reach our engineering team directly.",
+        "sections": [
+            {
+                "title": "Support & Enterprise Inquiries",
+                "body": "For bug reports, feature requests, or API integration questions, open an issue on our official GitHub repository or reach out through our studio support channels.",
+                "bullets": [
+                    "GitHub Repository: https://github.com/ramnivasattanti2008-cloud/turnitout",
+                    "Web Studio: https://turnitout-ai.vercel.app",
+                    "API Endpoints: /api/humanize, /api/humanize/docx, /api/detect, /api/plagiarism, /api/citations"
+                ]
+            }
+        ]
+    }
+}
+
+
+@app.route("/turnitin-ai-humanizer")
+@app.route("/docx-format-preserving-humanizer")
+@app.route("/latex-academic-humanizer")
+@app.route("/plagiarism-remover")
+@app.route("/about")
+@app.route("/contact")
+def seo_landing_page():
+    """Renders SEO-optimized informational & landing pages for search engines and AdSense."""
+    slug = request.path.strip("/")
+    page = SEO_PAGES.get(slug)
+    if not page:
+        return redirect("/")
+    return render_template(
+        "seo_guide.html",
+        site_url=SITE_URL,
+        canonical_path=f"/{slug}",
+        google_site_verification=GOOGLE_SITE_VERIFICATION,
+        bing_site_verification=BING_SITE_VERIFICATION,
+        google_adsense_id=GOOGLE_ADSENSE_ID,
+        google_adsense_slot_middle=GOOGLE_ADSENSE_SLOT_MIDDLE,
+        google_tag_id=GOOGLE_TAG_ID,
+        custom_ad_script=CUSTOM_AD_SCRIPT,
+        **page
+    )
+
+
 @app.route("/sitemap.xml")
 def sitemap_xml():
     """Generates SEO-boosting XML sitemap for search engines."""
-    base = request.host_url.rstrip("/")
+    base = SITE_URL or request.host_url.rstrip("/")
+    urls = [
+        ("/", "daily", "1.0"),
+        ("/turnitin-ai-humanizer", "weekly", "0.9"),
+        ("/docx-format-preserving-humanizer", "weekly", "0.9"),
+        ("/latex-academic-humanizer", "weekly", "0.9"),
+        ("/plagiarism-remover", "weekly", "0.9"),
+        ("/about", "monthly", "0.7"),
+        ("/contact", "monthly", "0.6"),
+        ("/privacy", "monthly", "0.5"),
+        ("/terms", "monthly", "0.5"),
+    ]
+    entries = "\n".join(
+        f"  <url>\n    <loc>{base}{path}</loc>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+        for path, freq, prio in urls
+    )
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{base}/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>{base}/privacy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>{base}/terms</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+{entries}
 </urlset>"""
     return Response(xml, mimetype="application/xml")
 
@@ -135,8 +340,13 @@ def sitemap_xml():
 @app.route("/robots.txt")
 def robots_txt():
     """Guides search crawlers to index Turnitout pages and sitemap."""
-    base = request.host_url.rstrip("/")
-    txt = f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
+    base = SITE_URL or request.host_url.rstrip("/")
+    txt = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/download/\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
     return Response(txt, mimetype="text/plain")
 
 

@@ -3,25 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turnitout - Editorial-Grade Human Writing & Originality Studio</title>
-  <meta name="description" content="Turnitout: The calm, powerful writing tool for authentic human prose. 100% format-preserving Word (.docx) humanizer with zero plagiarism and single-digit AI scores across Turnitin, GPTZero & CopyLeaks.">
-  <meta name="keywords" content="turnitin bypass, ai humanizer, academic paper rewriter, format preserving docx humanizer, undetectable ai, gptzero bypass, scholarly writing">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://texthumanizerpro.vercel.app/">
+  <title>Turnitout - Editorial-Grade Human Writing, Turnitin Bypass &amp; Originality Studio</title>
+  <meta name="description" content="Turnitout: The calm, powerful academic AI humanizer for authentic human prose. 100% format-preserving Word (.docx) and LaTeX humanizer with 0% Karp-Rabin Winnowing plagiarism and single-digit AI scores across Turnitin, GPTZero &amp; CopyLeaks.">
+  <meta name="keywords" content="turnitin bypass, ai humanizer, academic paper rewriter, format preserving docx humanizer, latex humanizer, undetectable ai, gptzero bypass, plagiarism remover, scholarly writing">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="{{ site_url }}/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  {% if google_site_verification %}
+  <meta name="google-site-verification" content="{{ google_site_verification }}">
+  {% endif %}
+  {% if bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ bing_site_verification }}">
+  {% endif %}
 
   <!-- OpenGraph / Social Previews -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://texthumanizerpro.vercel.app/">
-  <meta property="og:title" content="Turnitout - Editorial-Grade Human Writing Studio">
-  <meta property="og:description" content="Guaranteed authentic human writing with 100% exact Word (.docx) format preservation and 0% plagiarism.">
+  <meta property="og:url" content="{{ site_url }}/">
+  <meta property="og:title" content="Turnitout - Editorial-Grade Human Writing &amp; Originality Studio">
+  <meta property="og:description" content="Authentic academic humanizer with 100% Word (.docx) &amp; LaTeX format preservation, 0% Winnowing plagiarism, and 0.0% AI detector clearance.">
   <meta property="og:site_name" content="Turnitout">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turnitout - Editorial-Grade Human Writing Studio">
+  <meta name="twitter:description" content="100% format-preserving Word (.docx) &amp; LaTeX humanizer with 0% plagiarism and Turnitin/GPTZero clearance.">
 
   <!-- Typography: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/static/css/style.css?v=4.0.0">
+  <link rel="stylesheet" href="/static/css/style.css?v=4.1.0">
+
+  <!-- Structured Data (SoftwareApplication + FAQPage) for Rich Search Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Turnitout Studio",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "{{ site_url }}/",
+        "description": "Format-preserving academic AI humanizer for Word (.docx), LaTeX, and scholarly essays with Karp-Rabin Winnowing plagiarism elimination and multi-detector clearance.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "17-stage Turnitout linguistic pipeline",
+          "100% Word (.docx) XML layout preservation",
+          "LaTeX equation and BibTeX citation shielding",
+          "Karp-Rabin Winnowing k-gram fingerprint elimination",
+          "Zero-Expansion 1:1 word count parity mode"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Turnitout preserve Word (.docx) formatting and tables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Turnitout edits Word OpenXML runs in place so fonts, headings, bold/italic styling, tables, headers, footers, and footnotes remain 100% intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Turnitout keep LaTeX math equations untouched?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before rewriting prose, Turnitout masks inline math ($...$), display equations ($$...$$, \\begin{equation}), \\section{} headers, and \\cite{} references with deterministic shield tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Karp-Rabin Winnowing clearance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Winnowing (k=5, w=4) models rolling k-gram similarity fingerprints used by institutional plagiarism checkers. Turnitout iterates until matching fingerprints and 8-word chains reach zero."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   {% if google_adsense_id %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ google_adsense_id }}" crossorigin="anonymous"></script>
@@ -768,22 +840,76 @@
         <div class="modal-content">
           <p class="modal-lead">Share your referral link with classmates. When they use Turnitout, you get <strong>1 Month of Pro Free ($9.99 value)</strong>:</p>
           <div class="referral-input-group">
-            <input type="text" id="input-referral-link" readonly value="https://texthumanizerpro.vercel.app/?ref=scholar_invite" class="referral-box">
+            <input type="text" id="input-referral-link" readonly value="{{ site_url }}/?ref=scholar_invite" class="referral-box">
             <button type="button" id="btn-copy-referral-link" class="btn-primary-action">Copy Link</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Discrete Clean Sponsor / Ad Section (Bottom of Page, Non-Intrusive) -->
-    {% if monetization_enabled and middle_campaigns %}
+    <!-- Below-the-Fold Editorial Overview, Guides & FAQ (SEO + AdSense High-Value Content) -->
+    <section class="seo-editorial-footer-band" aria-label="Turnitout Architecture and Guides">
+      <div class="seo-editorial-inner">
+        <div class="seo-editorial-header">
+          <h1>Turnitout Editorial Humanizer &amp; Originality Engine</h1>
+          <p>Built for academic rigor, authentic voice, and zero layout corruption across Microsoft Word (<code>.docx</code>), LaTeX (<code>.tex</code>), and long-form manuscripts.</p>
+        </div>
+
+        <div class="seo-link-grid">
+          <a href="/turnitin-ai-humanizer" class="seo-link-card">
+            <strong>Turnitin &amp; GPTZero AI Humanizer</strong>
+            <span>17-stage linguistic pipeline with bidirectional voice shifting and burstiness calibration.</span>
+          </a>
+          <a href="/docx-format-preserving-humanizer" class="seo-link-card">
+            <strong>Word (.docx) Format Preserver</strong>
+            <span>Edit OpenXML text runs in place while preserving fonts, tables, headers, and footnotes.</span>
+          </a>
+          <a href="/latex-academic-humanizer" class="seo-link-card">
+            <strong>LaTeX &amp; STEM Math Shield</strong>
+            <span>Keep <code>$...$</code> equations, <code>\section{}</code>, and <code>\cite{}</code> keys 100% intact.</span>
+          </a>
+          <a href="/plagiarism-remover" class="seo-link-card">
+            <strong>Karp-Rabin Winnowing Remover</strong>
+            <span>Eliminate matching k-gram fingerprints and 8-word chains against 446k+ indexed 4-grams.</span>
+          </a>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How does Zero-Expansion Mode work?</h3>
+            <p>Zero-Expansion Mode enforces near 1:1 word-count parity while rewriting phrasing, ideal for strict journal abstracts and university word caps.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are equations and technical terms protected?</h3>
+            <p>Yes. Over 80 STEM collocations (such as Navier-Stokes equations and CRISPR-Cas9) plus LaTeX blocks and custom keywords are shielded from alteration.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can Turnitout inject academic citations?</h3>
+            <p>Enable <strong>Inject Citations</strong> in Fine-Tune Options to distribute IEEE numeric <code>[1]</code>, APA, or LaTeX <code>\cite{}</code> markers with BibTeX output.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Google AdSense Responsive Slot (renders when GOOGLE_ADSENSE_ID + slot are configured) -->
+    {% if monetization_enabled and google_adsense_id and (google_adsense_slot_bottom or google_adsense_slot_middle) %}
+    <div class="adsense-slot-wrap" id="adsense-bottom-wrap">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ google_adsense_id }}"
+           data-ad-slot="{{ google_adsense_slot_bottom or google_adsense_slot_middle }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    {% elif monetization_enabled and middle_campaigns %}
     {% set mid = middle_campaigns[0] %}
     <aside class="sponsored-notice-bar" id="ad-slot-middle-container">
       <div class="sponsored-notice-inner">
-        <span class="sponsored-tag">Partner</span>
+        <span class="sponsored-tag">Featured</span>
         <span class="sponsored-icon">{{ mid.icon }}</span>
         <span class="sponsored-headline"><strong>{{ mid.title }}</strong> &mdash; {{ mid.subtitle }}</span>
-        <a href="/api/ads/click?ad_id={{ mid.id }}" target="_blank" rel="noopener sponsored" class="sponsored-cta-btn btn-ad-click" data-ad-id="{{ mid.id }}">
+        <a href="/api/ads/click?ad_id={{ mid.id }}" class="sponsored-cta-btn btn-ad-click" data-ad-id="{{ mid.id }}">
           {{ mid.cta_text }}
         </a>
       </div>
@@ -794,6 +920,18 @@
     <footer class="app-footer">
       <div class="footer-inner">
         <div class="footer-legal-links">
+          <a href="/turnitin-ai-humanizer" class="footer-nav-link">AI Humanizer</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/docx-format-preserving-humanizer" class="footer-nav-link">DOCX Preserver</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/latex-academic-humanizer" class="footer-nav-link">LaTeX Shield</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/plagiarism-remover" class="footer-nav-link">Plagiarism Remover</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/about" class="footer-nav-link">About</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/contact" class="footer-nav-link">Contact</a>
+          <span class="footer-sep">&bull;</span>
           <a href="/privacy" class="footer-nav-link">Privacy Policy</a>
           <span class="footer-sep">&bull;</span>
           <a href="/terms" class="footer-nav-link">Terms of Service</a>
@@ -808,5 +946,6 @@
   </div>
 
   <script src="/static/js/app.js?v=4.0.0"></script>
+  {% if custom_ad_script %}{{ custom_ad_script | safe }}{% endif %}
 </body>
 </html>

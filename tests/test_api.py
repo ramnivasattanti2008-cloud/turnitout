@@ -52,6 +52,43 @@ class TestAPI(unittest.TestCase):
         data = json.loads(resp.data)
         self.assertIn("model_version", data)
 
+    def test_seo_and_ads_endpoints(self):
+        idx = self.app.get("/")
+        self.assertEqual(idx.status_code, 200)
+        self.assertIn(b"application/ld+json", idx.data)
+        self.assertIn(b"https://turnitout-ai.vercel.app/", idx.data)
+
+        for route in [
+            "/turnitin-ai-humanizer",
+            "/docx-format-preserving-humanizer",
+            "/latex-academic-humanizer",
+            "/plagiarism-remover",
+            "/about",
+            "/contact",
+            "/privacy",
+            "/terms",
+        ]:
+            r = self.app.get(route)
+            self.assertEqual(r.status_code, 200, f"Failed route {route}")
+
+        sm = self.app.get("/sitemap.xml")
+        self.assertEqual(sm.status_code, 200)
+        self.assertIn(b"/turnitin-ai-humanizer", sm.data)
+        self.assertIn(b"/plagiarism-remover", sm.data)
+
+        rb = self.app.get("/robots.txt")
+        self.assertEqual(rb.status_code, 200)
+        self.assertIn(b"Sitemap:", rb.data)
+
+        ads = self.app.get("/ads.txt")
+        self.assertEqual(ads.status_code, 200)
+        self.assertIn(b"google.com", ads.data)
+
+        fav = self.app.get("/favicon.svg")
+        self.assertEqual(fav.status_code, 200)
+        mf = self.app.get("/site.webmanifest")
+        self.assertEqual(mf.status_code, 200)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="keywords" content="{{ meta_keywords }}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="{{ site_url }}{{ canonical_path }}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  {% if google_site_verification %}
+  <meta name="google-site-verification" content="{{ google_site_verification }}">
+  {% endif %}
+  {% if bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ bing_site_verification }}">
+  {% endif %}
+
+  <!-- OpenGraph & Twitter Cards -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ site_url }}{{ canonical_path }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:site_name" content="Turnitout">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=4.1.0">
+
+  {% if google_adsense_id %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ google_adsense_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+  {% if google_tag_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ google_tag_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ google_tag_id }}');
+  </script>
+  {% endif %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ heading | tojson }},
+    "description": {{ meta_description | tojson }},
+    "author": {
+      "@type": "Organization",
+      "name": "Turnitout Studio",
+      "url": {{ site_url | tojson }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitout Studio",
+      "url": {{ site_url | tojson }}
+    },
+    "mainEntityOfPage": {{ (site_url + canonical_path) | tojson }}
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="app-layout">
+    <header class="app-navbar">
+      <div class="nav-left">
+        <a href="/" class="brand-link" title="Turnitout Studio">
+          <div class="brand-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-headings">
+            <span class="brand-name">Turnitout</span>
+            <span class="brand-badge">STUDIO</span>
+          </div>
+        </a>
+        <span class="brand-tagline">Editorial Humanizer &amp; Originality Studio</span>
+      </div>
+      <div class="nav-right">
+        <a href="/" class="btn-primary-action" style="text-decoration:none; padding: 8px 16px; font-size: 0.875rem;">Open Studio &rarr;</a>
+      </div>
+    </header>
+
+    <main class="seo-article-shell">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <span>{{ breadcrumb_label }}</span>
+      </nav>
+
+      <article class="seo-article-card">
+        <span class="seo-eyebrow">{{ eyebrow }}</span>
+        <h1 class="seo-h1">{{ heading }}</h1>
+        <p class="seo-lead">{{ lead }}</p>
+
+        <div class="seo-cta-strip">
+          <a href="/" class="btn-primary-action" style="text-decoration:none;">Launch Turnitout Beast Mode Free &rarr;</a>
+          <a href="/docx-format-preserving-humanizer" class="btn-ghost-sm" style="text-decoration:none;">Word (.docx) Preserver</a>
+          <a href="/latex-academic-humanizer" class="btn-ghost-sm" style="text-decoration:none;">LaTeX Shield</a>
+        </div>
+
+        {% if google_adsense_id and google_adsense_slot_middle %}
+        <div class="adsense-slot-wrap">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="{{ google_adsense_id }}"
+               data-ad-slot="{{ google_adsense_slot_middle }}"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+        {% endif %}
+
+        {% for sec in sections %}
+        <section class="seo-section">
+          <h2>{{ sec.title }}</h2>
+          <p>{{ sec.body }}</p>
+          {% if sec.bullets %}
+          <ul class="seo-bullets">
+            {% for b in sec.bullets %}
+            <li>{{ b }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </section>
+        {% endfor %}
+
+        <section class="seo-section seo-related-links">
+          <h2>Explore Turnitout Tools &amp; Guides</h2>
+          <div class="seo-link-grid">
+            <a href="/turnitin-ai-humanizer" class="seo-link-card">
+              <strong>Turnitin AI Humanizer</strong>
+              <span>17-stage linguistic synthesis for 0.0% AI detector clearance.</span>
+            </a>
+            <a href="/docx-format-preserving-humanizer" class="seo-link-card">
+              <strong>Word (.docx) Format Preserver</strong>
+              <span>Keep every font, table, heading, header, and footnote 100% intact.</span>
+            </a>
+            <a href="/latex-academic-humanizer" class="seo-link-card">
+              <strong>LaTeX &amp; Math Shield</strong>
+              <span>Protect equations, \section{}, and \cite{} keys automatically.</span>
+            </a>
+            <a href="/plagiarism-remover" class="seo-link-card">
+              <strong>Winnowing Plagiarism Remover</strong>
+              <span>Karp-Rabin k-gram fingerprint elimination and 8-word chain breaking.</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-legal-links">
+          <a href="/" class="footer-nav-link">Studio</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/about" class="footer-nav-link">About</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/contact" class="footer-nav-link">Contact</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/privacy" class="footer-nav-link">Privacy Policy</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/terms" class="footer-nav-link">Terms of Service</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/sitemap.xml" class="footer-nav-link" target="_blank" rel="noopener">Sitemap</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="/ads.txt" class="footer-nav-link" target="_blank" rel="noopener">ads.txt</a>
+        </div>
+        <p class="footer-copyright">Turnitout Studio &bull; Editorial Humanizer &amp; Originality Engine &bull; &copy; 2026</p>
+      </div>
+    </footer>
+  </div>
+  {% if custom_ad_script %}{{ custom_ad_script | safe }}{% endif %}
+</body>
+</html>

@@ -19,12 +19,18 @@ HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", 5000))
 DEBUG = os.environ.get("DEBUG", "False").lower() in ("true", "1", "yes")
 
-# Google Ads & Google AdSense Monetization Configuration
+# Canonical Site & Search Verification
+SITE_URL = os.environ.get("SITE_URL", "https://turnitout-ai.vercel.app").rstrip("/")
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+BING_SITE_VERIFICATION = os.environ.get("BING_SITE_VERIFICATION", "").strip()
+
+# Google Ads, Google AdSense & Third-Party Ad Networks (Monetag / Adsterra / Carbon)
 GOOGLE_ADSENSE_ID = os.environ.get("GOOGLE_ADSENSE_ID", "").strip()
 GOOGLE_ADSENSE_SLOT_TOP = os.environ.get("GOOGLE_ADSENSE_SLOT_TOP", "").strip()
 GOOGLE_ADSENSE_SLOT_MIDDLE = os.environ.get("GOOGLE_ADSENSE_SLOT_MIDDLE", "").strip()
 GOOGLE_ADSENSE_SLOT_BOTTOM = os.environ.get("GOOGLE_ADSENSE_SLOT_BOTTOM", "").strip()
 GOOGLE_TAG_ID = os.environ.get("GOOGLE_TAG_ID", "").strip()
+CUSTOM_AD_SCRIPT = os.environ.get("CUSTOM_AD_SCRIPT", "").strip()
 MONETIZATION_ENABLED = os.environ.get("MONETIZATION_ENABLED", "true").lower() in ("true", "1", "yes")
 
 # ads.txt publisher record
