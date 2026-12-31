@@ -118,9 +118,12 @@ class TestAPI(unittest.TestCase):
         self.assertIn(b"modal-github-gate", idx.data)
         self.assertIn(b"ramnivasattanti2008-cloud/turnitout", idx.data)
 
-        # 5. GitHub username validation
+        # 5. GitHub username validation & IndexNow key
         bad = self.app.post("/api/github/verify", json={"username": "invalid user!"})
         self.assertEqual(bad.status_code, 400)
+        idxnow = self.app.get("/turnitout-indexnow-2026.txt")
+        self.assertEqual(idxnow.status_code, 200)
+        self.assertIn(b"turnitout-indexnow-2026", idxnow.data)
 
 
 if __name__ == "__main__":

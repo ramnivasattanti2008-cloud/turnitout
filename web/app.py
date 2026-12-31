@@ -376,6 +376,12 @@ def sitemap_xml():
     return Response(xml, mimetype="application/xml")
 
 
+@app.route("/turnitout-indexnow-2026.txt")
+def indexnow_key():
+    """Serves IndexNow verification key for instant Bing/Yandex/AI crawler indexing."""
+    return Response("turnitout-indexnow-2026", mimetype="text/plain")
+
+
 @app.route("/robots.txt")
 def robots_txt():
     """Guides search crawlers to index Turnitout pages and sitemap."""
