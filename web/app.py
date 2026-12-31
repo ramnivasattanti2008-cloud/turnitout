@@ -8,9 +8,12 @@ Word export, and model calibration endpoints.
 import io
 import json
 from pathlib import Path
+import re
 import threading
 import time
 from typing import Any, Dict
+import urllib.error
+import urllib.request
 import uuid
 from flask import Flask, jsonify, render_template, request, send_file, Response, redirect
 
@@ -441,16 +444,111 @@ def get_monetization_stats():
     return jsonify(monetization_manager.get_stats())
 
 
+@app.route("/api/pricing/quote", methods=["POST"])
+def pricing_quote():
+    """Returns per-document INR pricing: Rs 10 first doc, Rs 20 subsequent, Rs 30 huge doc."""
+    payload = request.get_json(silent=True) or {}
+    word_count = int(payload.get("word_count", 0) or 0)
+    doc_index = int(payload.get("doc_index", 1) or 1)
+    file_size_bytes = int(payload.get("file_size_bytes", 0) or 0)
+    quote = monetization_manager.compute_document_price_inr(
+        word_count=word_count,
+        doc_index=doc_index,
+        file_size_bytes=file_size_bytes
+    )
+    return jsonify({
+        **quote,
+        "rules": {
+            "first_document_inr": 10,
+            "standard_document_inr": 20,
+            "huge_document_inr": 30,
+            "huge_threshold_words": 2500
+        }
+    })
+
+
+@app.route("/api/github/verify", methods=["POST"])
+def verify_github_follow_and_star():
+    """
+    Verifies whether a GitHub user follows ramnivasattanti2008-cloud
+    and has starred ramnivasattanti2008-cloud/turnitout via GitHub REST API.
+    """
+    payload = request.get_json(silent=True) or {}
+    username = (payload.get("username") or "").strip().lstrip("@")
+    owner = "ramnivasattanti2008-cloud"
+    repo = "turnitout"
+
+    if not username or not re.match(r"^[A-Za-z0-9-]{1,39}$", username):
+        return jsonify({"error": "Please enter a valid GitHub username."}), 400
+
+    headers = {
+        "User-Agent": "Turnitout-Studio-Verifier",
+        "Accept": "application/vnd.github+json"
+    }
+    following = False
+    starred = False
+    rate_limited = False
+
+    # 1. Check if <username> follows ramnivasattanti2008-cloud (HTTP 204 = True, 404 = False)
+    try:
+        req_f = urllib.request.Request(
+            f"https://api.github.com/users/{username}/following/{owner}",
+            headers=headers
+        )
+        with urllib.request.urlopen(req_f, timeout=8) as resp:
+            following = resp.status == 204
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            following = False
+        elif e.code in (403, 429):
+            rate_limited = True
+    except Exception:
+        rate_limited = True
+
+    # 2. Check if <username> starred ramnivasattanti2008-cloud/turnitout
+    try:
+        req_s = urllib.request.Request(
+            f"https://api.github.com/users/{username}/starred?per_page=100",
+            headers=headers
+        )
+        with urllib.request.urlopen(req_s, timeout=8) as resp:
+            repos = json.loads(resp.read().decode("utf-8"))
+            target_full = f"{owner}/{repo}".lower()
+            starred = any((r.get("full_name") or "").lower() == target_full for r in repos if isinstance(r, dict))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            rate_limited = True
+    except Exception:
+        rate_limited = True
+
+    verified = following and starred
+    return jsonify({
+        "verified": verified,
+        "following": following,
+        "starred": starred,
+        "rate_limited": rate_limited,
+        "username": username,
+        "profile_url": f"https://github.com/{owner}",
+        "repo_url": f"https://github.com/{owner}/{repo}"
+    })
+
+
 @app.route("/api/pro/checkout", methods=["POST"])
 def process_pro_checkout():
-    """Processes simulated Pro/Team subscription purchase and updates recurring revenue."""
+    """Processes document pass / subscription selection and updates revenue stats."""
     payload = request.get_json(silent=True) or {}
-    plan = payload.get("plan", "pro")
+    plan = payload.get("plan", "doc_first")
     monetization_manager.record_subscription_sale(plan)
+    plan_labels = {
+        "doc_first": "First Document Pass (₹10)",
+        "doc_standard": "Standard Document Pass (₹20)",
+        "doc_huge": "Huge Document Pass (₹30)",
+    }
+    label = plan_labels.get(plan, f"Turnitout Pro ({plan.upper()})")
     return jsonify({
         "status": "success",
         "plan": plan,
-        "message": f"Successfully upgraded to TextHumanizer Pro ({plan.upper()})! Unlimited 0% AI generation unlocked.",
+        "message": f"Activated {label}! Ready to humanize with 0% AI detection.",
         "stats": monetization_manager.get_stats()
     })
 

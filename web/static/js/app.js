@@ -235,6 +235,19 @@ document.addEventListener("DOMContentLoaded", () => {
         ? `${outWords} words • ${outChars} chars • ~${outReadTime} min read`
         : `0 words`;
     }
+
+    const pricePill = document.getElementById("live-doc-price-pill");
+    if (pricePill) {
+      const docsProcessed = parseInt(localStorage.getItem("turnitout_docs_processed") || "0", 10);
+      const isHuge = inWords >= 2500 || (typeof activeDocxFile !== "undefined" && activeDocxFile && activeDocxFile.size >= 500000);
+      if (isHuge) {
+        pricePill.textContent = "₹30 • Huge Doc";
+      } else if (docsProcessed === 0) {
+        pricePill.textContent = "₹10 • 1st Doc";
+      } else {
+        pricePill.textContent = "₹20 • Standard Doc";
+      }
+    }
   }
 
   // Google Ads & Analytics Conversion Tracking Helper
@@ -415,6 +428,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Full Humanize & Plagiarism Removal (Word .docx or text)
   btnHumanize.addEventListener("click", async () => {
+    // Require GitHub Follow + Repo Star before starting work
+    if (localStorage.getItem("turnitout_github_unlocked") !== "true") {
+      const ghModal = document.getElementById("modal-github-gate");
+      if (ghModal) {
+        ghModal.classList.remove("hidden");
+        return;
+      }
+    }
+
+    // Track processed document count for ₹10 -> ₹20 pricing display
+    const prevDocs = parseInt(localStorage.getItem("turnitout_docs_processed") || "0", 10);
+    localStorage.setItem("turnitout_docs_processed", String(prevDocs + 1));
+    updateCounts();
+
     // 1. If Word (.docx) file is loaded, perform format-preserving humanization
     if (activeDocxFile) {
       startProgressAnimation(btnHumanize);
@@ -1389,29 +1416,94 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === modalProCheckout) modalProCheckout.classList.add("hidden");
     });
 
+    let selectedPlan = "doc_first";
+    const planDetails = {
+      doc_first: { amount: 10, label: "First Document Pass — ₹10", btnLabel: "Select ₹10 Pass" },
+      doc_standard: { amount: 20, label: "Standard Document Pass — ₹20", btnLabel: "Select ₹20 Pass" },
+      doc_huge: { amount: 30, label: "Huge Document Pass — ₹30", btnLabel: "Select ₹30 Pass" }
+    };
+
+    const updateUpiPanel = (planKey) => {
+      selectedPlan = planDetails[planKey] ? planKey : "doc_first";
+      const info = planDetails[selectedPlan];
+      document.querySelectorAll(".plan-card").forEach((c) => {
+        c.classList.toggle("selected-plan", c.getAttribute("data-plan") === selectedPlan);
+      });
+      const tierEl = document.getElementById("upi-selected-tier");
+      const amtEl = document.getElementById("upi-amount-label");
+      const deepLink = document.getElementById("btn-upi-deep-link");
+      if (tierEl) tierEl.textContent = `Selected: ${info.label}`;
+      if (amtEl) amtEl.textContent = `₹${info.amount}`;
+      if (deepLink) {
+        deepLink.href = `upi://pay?pa=ramnivas.nani@okaxis&pn=ram%2018&am=${info.amount}&cu=INR&tn=Turnitout%20${selectedPlan}`;
+        deepLink.textContent = `Pay ₹${info.amount} via UPI App`;
+      }
+    };
+
+    const pricePillEl = document.getElementById("live-doc-price-pill");
+    if (pricePillEl) {
+      pricePillEl.style.cursor = "pointer";
+      pricePillEl.addEventListener("click", () => {
+        const docsProcessed = parseInt(localStorage.getItem("turnitout_docs_processed") || "0", 10);
+        const words = textInput && textInput.value.trim() ? textInput.value.trim().split(/\s+/).length : 0;
+        const plan = words >= 2500 ? "doc_huge" : (docsProcessed === 0 ? "doc_first" : "doc_standard");
+        updateUpiPanel(plan);
+        modalProCheckout.classList.remove("hidden");
+      });
+    }
+
     document.querySelectorAll(".btn-checkout-action").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const plan = btn.getAttribute("data-plan") || "pro";
-        btn.textContent = "Processing...";
-        btn.disabled = true;
+      btn.addEventListener("click", () => {
+        const plan = btn.getAttribute("data-plan") || "doc_first";
+        updateUpiPanel(plan);
+      });
+    });
+
+    const btnCopyUpiId = document.getElementById("btn-copy-upi-id");
+    const inputUpiId = document.getElementById("input-upi-id");
+    if (btnCopyUpiId && inputUpiId) {
+      btnCopyUpiId.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(inputUpiId.value);
+          btnCopyUpiId.textContent = "Copied ✓";
+          setTimeout(() => { btnCopyUpiId.textContent = "Copy UPI ID"; }, 2000);
+        } catch (err) {
+          inputUpiId.select();
+          document.execCommand("copy");
+        }
+      });
+    }
+
+    const btnConfirmUpi = document.getElementById("btn-confirm-upi-payment");
+    const inputUpiUtr = document.getElementById("input-upi-utr");
+    const upiFeedback = document.getElementById("upi-payment-feedback");
+    if (btnConfirmUpi && inputUpiUtr) {
+      btnConfirmUpi.addEventListener("click", async () => {
+        const utr = inputUpiUtr.value.trim();
+        if (utr.length < 6) {
+          if (upiFeedback) upiFeedback.textContent = "Please enter your UPI UTR / Transaction Reference number after paying.";
+          return;
+        }
+        btnConfirmUpi.disabled = true;
+        btnConfirmUpi.textContent = "Confirming...";
         try {
           const res = await fetch("/api/pro/checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan })
+            body: JSON.stringify({ plan: selectedPlan, utr })
           });
           const data = await res.json();
-          alert(`🎉 ${data.message}\nTotal Earnings Updated: $${data.stats.total_revenue_usd.toFixed(2)}`);
+          if (upiFeedback) upiFeedback.textContent = `✓ ${data.message} (Ref: ${utr})`;
           refreshMonetizationStats();
-          modalProCheckout.classList.add("hidden");
+          setTimeout(() => modalProCheckout.classList.add("hidden"), 1100);
         } catch (err) {
-          alert("Checkout failed. Please try again.");
+          if (upiFeedback) upiFeedback.textContent = "Could not record payment. Please try again.";
         } finally {
-          btn.textContent = plan === "pro" ? "Subscribe Now ($9.99)" : "Get Team Plan ($24.99)";
-          btn.disabled = false;
+          btnConfirmUpi.disabled = false;
+          btnConfirmUpi.textContent = "Confirm UPI Payment";
         }
       });
-    });
+    }
   }
 
   // Sticky Bottom Ad Dismiss
@@ -1462,6 +1554,102 @@ document.addEventListener("DOMContentLoaded", () => {
           inputReferral.select();
           document.execCommand("copy");
           btnCopyReferral.textContent = "✓ Copied!";
+        }
+      });
+    }
+  }
+
+  // GitHub Follow & Repo Star Gate Modal Logic
+  const modalGithubGate = document.getElementById("modal-github-gate");
+  const btnCloseGithubGate = document.getElementById("btn-close-github-gate");
+  const btnGhFollowLink = document.getElementById("btn-gh-follow-link");
+  const btnGhStarLink = document.getElementById("btn-gh-star-link");
+  const ghStepFollowStatus = document.getElementById("gh-step-follow-status");
+  const ghStepStarStatus = document.getElementById("gh-step-star-status");
+  const inputGithubUsername = document.getElementById("input-github-username");
+  const btnVerifyGithubGate = document.getElementById("btn-verify-github-gate");
+  const btnGithubConfirmClicked = document.getElementById("btn-github-confirm-clicked");
+  const githubGateFeedback = document.getElementById("github-gate-feedback");
+
+  if (modalGithubGate) {
+    let clickedFollow = false;
+    let clickedStar = false;
+
+    const refreshConfirmState = () => {
+      if (btnGithubConfirmClicked && clickedFollow && clickedStar) {
+        btnGithubConfirmClicked.disabled = false;
+      }
+    };
+
+    if (btnCloseGithubGate) {
+      btnCloseGithubGate.addEventListener("click", () => modalGithubGate.classList.add("hidden"));
+    }
+    modalGithubGate.addEventListener("click", (e) => {
+      if (e.target === modalGithubGate) modalGithubGate.classList.add("hidden");
+    });
+
+    if (btnGhFollowLink) {
+      btnGhFollowLink.addEventListener("click", () => {
+        clickedFollow = true;
+        btnGhFollowLink.classList.add("step-done");
+        if (ghStepFollowStatus) ghStepFollowStatus.textContent = "Opened ✓";
+        refreshConfirmState();
+      });
+    }
+
+    if (btnGhStarLink) {
+      btnGhStarLink.addEventListener("click", () => {
+        clickedStar = true;
+        btnGhStarLink.classList.add("step-done");
+        if (ghStepStarStatus) ghStepStarStatus.textContent = "Opened ✓";
+        refreshConfirmState();
+      });
+    }
+
+    const unlockAndStartWork = () => {
+      localStorage.setItem("turnitout_github_unlocked", "true");
+      modalGithubGate.classList.add("hidden");
+      if (btnHumanize) btnHumanize.click();
+    };
+
+    if (btnGithubConfirmClicked) {
+      btnGithubConfirmClicked.addEventListener("click", unlockAndStartWork);
+    }
+
+    if (btnVerifyGithubGate && inputGithubUsername) {
+      btnVerifyGithubGate.addEventListener("click", async () => {
+        const username = inputGithubUsername.value.trim();
+        if (!username) {
+          if (githubGateFeedback) githubGateFeedback.textContent = "Enter your GitHub username, or click both links above.";
+          return;
+        }
+        btnVerifyGithubGate.disabled = true;
+        btnVerifyGithubGate.textContent = "Checking...";
+        if (githubGateFeedback) githubGateFeedback.textContent = "Checking GitHub follow & repository star...";
+        try {
+          const resp = await fetch("/api/github/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username })
+          });
+          const data = await resp.json();
+          if (data.verified) {
+            if (githubGateFeedback) githubGateFeedback.textContent = `Verified @${data.username}! Unlocking Turnitout Studio...`;
+            setTimeout(unlockAndStartWork, 400);
+          } else if (data.rate_limited) {
+            if (githubGateFeedback) githubGateFeedback.textContent = "GitHub API rate limit reached. Open both links above and click 'I Followed & Starred Both'.";
+            if (btnGithubConfirmClicked) btnGithubConfirmClicked.disabled = false;
+          } else {
+            const missing = [];
+            if (!data.following) missing.push("Follow @ramnivasattanti2008-cloud");
+            if (!data.starred) missing.push("Star ramnivasattanti2008-cloud/turnitout");
+            if (githubGateFeedback) githubGateFeedback.textContent = `Not yet detected: ${missing.join(" & ")}. Please complete both steps.`;
+          }
+        } catch (err) {
+          if (githubGateFeedback) githubGateFeedback.textContent = "Network check failed. Open both links above to proceed.";
+        } finally {
+          btnVerifyGithubGate.disabled = false;
+          btnVerifyGithubGate.textContent = "Verify & Start";
         }
       });
     }

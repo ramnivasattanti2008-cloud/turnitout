@@ -137,9 +137,50 @@ class MonetizationManager:
 
         return target_url
 
+    @staticmethod
+    def compute_document_price_inr(
+        word_count: int = 0,
+        doc_index: int = 1,
+        file_size_bytes: int = 0
+    ) -> Dict[str, Any]:
+        """
+        Computes per-document INR pricing:
+        - Huge document (>= 2,500 words or >= 500 KB): Rs 30
+        - First document (doc_index <= 1): Rs 10
+        - Subsequent standard documents (doc_index >= 2): Rs 20
+        """
+        is_huge = word_count >= 2500 or file_size_bytes >= 500_000
+        if is_huge:
+            return {
+                "amount_inr": 30,
+                "currency": "INR",
+                "tier": "huge_document",
+                "label": "Huge Document (2,500+ words / 10+ pages)",
+                "badge": "₹30 • Huge Document"
+            }
+        if doc_index <= 1:
+            return {
+                "amount_inr": 10,
+                "currency": "INR",
+                "tier": "first_document",
+                "label": "First Document Intro Price",
+                "badge": "₹10 • First Document"
+            }
+        return {
+            "amount_inr": 20,
+            "currency": "INR",
+            "tier": "standard_document",
+            "label": "Standard Document (2nd+ Document)",
+            "badge": "₹20 • Standard Document"
+        }
+
     def record_subscription_sale(self, plan: str = "pro"):
         with self.lock:
-            price = 9.99 if plan == "pro" else 24.99
+            inr_to_usd = {"doc_first": 0.12, "doc_standard": 0.24, "doc_huge": 0.36}
+            if plan in inr_to_usd:
+                price = inr_to_usd[plan]
+            else:
+                price = 9.99 if plan == "pro" else 24.99
             self.stats["pro_subscriptions_sold"] += 1
             self.stats["pro_subscription_revenue_usd"] = round(
                 self.stats.get("pro_subscription_revenue_usd", 0.0) + price, 2

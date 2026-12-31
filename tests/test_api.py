@@ -93,6 +93,34 @@ class TestAPI(unittest.TestCase):
         mf = self.app.get("/site.webmanifest")
         self.assertEqual(mf.status_code, 200)
 
+    def test_inr_pricing_upi_and_github_gate(self):
+        # 1. First document -> Rs 10
+        q1 = self.app.post("/api/pricing/quote", json={"word_count": 600, "doc_index": 1})
+        self.assertEqual(q1.status_code, 200)
+        self.assertEqual(json.loads(q1.data)["amount_inr"], 10)
+
+        # 2. Second+ standard document -> Rs 20
+        q2 = self.app.post("/api/pricing/quote", json={"word_count": 600, "doc_index": 2})
+        self.assertEqual(q2.status_code, 200)
+        self.assertEqual(json.loads(q2.data)["amount_inr"], 20)
+
+        # 3. Huge document -> Rs 30
+        q3 = self.app.post("/api/pricing/quote", json={"word_count": 3200, "doc_index": 1})
+        self.assertEqual(q3.status_code, 200)
+        self.assertEqual(json.loads(q3.data)["amount_inr"], 30)
+
+        # 4. UPI QR image & GitHub gate markup
+        qr = self.app.get("/static/img/upi-qr.jpg")
+        self.assertEqual(qr.status_code, 200)
+        idx = self.app.get("/")
+        self.assertIn(b"ramnivas.nani@okaxis", idx.data)
+        self.assertIn(b"modal-github-gate", idx.data)
+        self.assertIn(b"ramnivasattanti2008-cloud/turnitout", idx.data)
+
+        # 5. GitHub username validation
+        bad = self.app.post("/api/github/verify", json={"username": "invalid user!"})
+        self.assertEqual(bad.status_code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()

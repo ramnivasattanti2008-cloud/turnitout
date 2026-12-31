@@ -234,6 +234,7 @@
           </div>
 
           <div class="topbar-right">
+            <span class="word-badge doc-price-badge" id="live-doc-price-pill" title="First document ₹10 • Next documents ₹20 • Huge docs (2,500+ words) ₹30">₹10 • 1st Doc</span>
             <span class="word-badge" id="word-count-input">0 words</span>
             <input type="file" id="file-upload" accept=".docx,.doc,.txt,.md,.pdf,.tex" class="hidden-input">
             <button type="button" id="btn-upload-file" class="topbar-action-btn" title="Upload Word doc (.docx), LaTeX (.tex), PDF, or text file">
@@ -789,43 +790,120 @@
       </div>
     </div>
 
-    <!-- Pro Upgrade & Membership Modal -->
+    <!-- Document Pricing Modal (₹10 First Doc / ₹20 Standard / ₹30 Huge Doc) -->
     <div id="modal-pro-checkout" class="modal-backdrop hidden">
       <div class="modal-box modal-box-wide">
         <div class="modal-top">
           <div class="modal-title-row">
             <span class="modal-icon">💎</span>
-            <h3>Turnitout Pro Membership</h3>
+            <h3>Turnitout Document Pricing (INR)</h3>
           </div>
           <button type="button" id="btn-close-pro-modal" class="btn-modal-close">&times;</button>
         </div>
         <div class="modal-content">
-          <p class="modal-lead">Unlimited Word (.docx) humanization with guaranteed 0% AI detection:</p>
-          <div class="pricing-cards-row">
-            <div class="plan-card selected-plan" id="plan-pro" data-plan="pro">
-              <div class="plan-tag">POPULAR</div>
-              <h4>Scholar Pro</h4>
-              <div class="plan-price">$9.99 <span>/ month</span></div>
+          <p class="modal-lead">Simple pay-per-document pricing with 100% Word (.docx) &amp; LaTeX preservation and 0% AI detection:</p>
+          <div class="pricing-cards-row pricing-cards-3">
+            <div class="plan-card selected-plan" id="plan-doc-first" data-plan="doc_first">
+              <div class="plan-tag">FIRST DOC</div>
+              <h4>First Document</h4>
+              <div class="plan-price">₹10 <span>/ document</span></div>
               <ul class="plan-check-list">
-                <li>✓ Unlimited document rewrites</li>
-                <li>✓ 100% Word (.docx) layout preservation</li>
-                <li>✓ All 6 commercial radar clearances</li>
-                <li>✓ Priority processing speed (&lt;1s)</li>
+                <li>✓ Intro offer for your 1st document</li>
+                <li>✓ Full 17-stage Turnitout Beast Mode</li>
+                <li>✓ Word (.docx) &amp; LaTeX math shielding</li>
+                <li>✓ 0% Karp-Rabin Winnowing clearance</li>
               </ul>
-              <button type="button" class="btn-primary-action btn-checkout-action" data-plan="pro">Activate Pro</button>
+              <button type="button" class="btn-primary-action btn-checkout-action" data-plan="doc_first">Select ₹10 Pass</button>
             </div>
 
-            <div class="plan-card" id="plan-team" data-plan="team">
-              <h4>Research Lab / Team</h4>
-              <div class="plan-price">$24.99 <span>/ month</span></div>
+            <div class="plan-card" id="plan-doc-standard" data-plan="doc_standard">
+              <div class="plan-tag">STANDARD</div>
+              <h4>2nd+ Document</h4>
+              <div class="plan-price">₹20 <span>/ document</span></div>
               <ul class="plan-check-list">
-                <li>✓ Up to 5 team seats</li>
-                <li>✓ 50-page batch document humanizer</li>
-                <li>✓ Dedicated REST API key</li>
-                <li>✓ Priority GPU throughput</li>
+                <li>✓ Up to 2,499 words per document</li>
+                <li>✓ All 6 commercial detector clearances</li>
+                <li>✓ Zero-Expansion 1:1 parity option</li>
+                <li>✓ Automatic BibTeX / APA citations</li>
               </ul>
-              <button type="button" class="btn-secondary-action btn-checkout-action" data-plan="team">Select Team</button>
+              <button type="button" class="btn-secondary-action btn-checkout-action" data-plan="doc_standard">Select ₹20 Pass</button>
             </div>
+
+            <div class="plan-card" id="plan-doc-huge" data-plan="doc_huge">
+              <div class="plan-tag">HUGE DOC</div>
+              <h4>Huge Document</h4>
+              <div class="plan-price">₹30 <span>/ document</span></div>
+              <ul class="plan-check-list">
+                <li>✓ 2,500+ words / 10+ page theses</li>
+                <li>✓ Full multi-table &amp; footnote XML</li>
+                <li>✓ 446k+ corpus 4-gram verification</li>
+                <li>✓ Priority batch turnaround</li>
+              </ul>
+              <button type="button" class="btn-secondary-action btn-checkout-action" data-plan="doc_huge">Select ₹30 Pass</button>
+            </div>
+          </div>
+
+          <!-- Real UPI QR Code Payment Section -->
+          <div class="upi-payment-panel" id="upi-payment-panel">
+            <div class="upi-qr-column">
+              <img src="/static/img/upi-qr.jpg" alt="Scan to pay via UPI (ramnivas.nani@okaxis)" class="upi-qr-img" loading="lazy">
+              <span class="upi-bank-caption">Union Bank of India • Scan with GPay / PhonePe / Paytm</span>
+            </div>
+            <div class="upi-details-column">
+              <div class="upi-selected-badge" id="upi-selected-tier">Selected: First Document Pass — ₹10</div>
+              <p class="upi-instruction">1. Scan the QR code or tap <strong>Pay via UPI App</strong> below.<br>2. Pay <strong id="upi-amount-label">₹10</strong> to <code>ramnivas.nani@okaxis</code>.<br>3. Enter your 12-digit UPI UTR / Reference ID to confirm.</p>
+
+              <div class="upi-id-row">
+                <input type="text" id="input-upi-id" readonly value="ramnivas.nani@okaxis" class="referral-box">
+                <button type="button" id="btn-copy-upi-id" class="btn-ghost-sm">Copy UPI ID</button>
+                <a href="upi://pay?pa=ramnivas.nani@okaxis&pn=ram%2018&am=10&cu=INR&tn=Turnitout%20Document%20Pass" id="btn-upi-deep-link" class="btn-secondary-action" style="text-decoration:none; white-space:nowrap;">Pay ₹10 via UPI App</a>
+              </div>
+
+              <div class="upi-utr-row">
+                <input type="text" id="input-upi-utr" placeholder="Enter 12-digit UPI UTR / Transaction Ref" class="referral-box" maxlength="32">
+                <button type="button" id="btn-confirm-upi-payment" class="btn-primary-action">Confirm UPI Payment</button>
+              </div>
+              <p id="upi-payment-feedback" class="github-gate-feedback"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mandatory GitHub Follow & Repo Star Gate Modal -->
+    <div id="modal-github-gate" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-top">
+          <div class="modal-title-row">
+            <span class="modal-icon">⭐</span>
+            <h3>Follow &amp; Star on GitHub to Start Work</h3>
+          </div>
+          <button type="button" id="btn-close-github-gate" class="btn-modal-close">&times;</button>
+        </div>
+        <div class="modal-content">
+          <p class="modal-lead">Support Turnitout by following the creator and starring the repository on GitHub, then verify below to unlock processing:</p>
+
+          <div class="github-gate-steps">
+            <a href="https://github.com/ramnivasattanti2008-cloud" target="_blank" rel="noopener" id="btn-gh-follow-link" class="github-step-btn">
+              <span>1. Follow <strong>@ramnivasattanti2008-cloud</strong> on GitHub</span>
+              <span class="gh-step-status" id="gh-step-follow-status">Open &rarr;</span>
+            </a>
+            <a href="https://github.com/ramnivasattanti2008-cloud/turnitout" target="_blank" rel="noopener" id="btn-gh-star-link" class="github-step-btn">
+              <span>2. Give a ★ Star to <strong>ramnivasattanti2008-cloud/turnitout</strong></span>
+              <span class="gh-step-status" id="gh-step-star-status">Star &rarr;</span>
+            </a>
+          </div>
+
+          <div class="github-verify-row">
+            <input type="text" id="input-github-username" placeholder="Enter your GitHub username (e.g. octocat)" class="referral-box" autocomplete="username">
+            <button type="button" id="btn-verify-github-gate" class="btn-primary-action">Verify &amp; Start</button>
+          </div>
+          <p id="github-gate-feedback" class="github-gate-feedback"></p>
+
+          <div class="github-gate-footer">
+            <button type="button" id="btn-github-confirm-clicked" class="btn-ghost-sm" disabled>
+              I Followed &amp; Starred Both &mdash; Start Work &rarr;
+            </button>
           </div>
         </div>
       </div>
