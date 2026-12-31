@@ -112,6 +112,7 @@ class TestAPI(unittest.TestCase):
         # 4. UPI QR image & GitHub gate markup
         qr = self.app.get("/static/img/upi-qr.jpg")
         self.assertEqual(qr.status_code, 200)
+        qr.close()
         idx = self.app.get("/")
         self.assertIn(b"ramnivas.nani@okaxis", idx.data)
         self.assertIn(b"modal-github-gate", idx.data)

@@ -1,13 +1,21 @@
-# 🚀 Turnitout (TextHumanizer Pro)
-### 100% Anti-AI Detection & Zero-Plagiarism Document Humanizer
+# Turnitout Studio (TextHumanizer Pro)
+### Editorial-Grade AI Humanizer, Word (`.docx`) Format Preserver & Karp-Rabin Winnowing Plagiarism Remover
 
-**Turnitout** is an enterprise-grade AI humanization engine and web application that transforms AI-generated or flagged text into authentic, high-burstiness human prose that bypasses commercial detectors including **Turnitin, GPTZero, CopyLeaks, Sapling, and ZeroGPT**.
+[![Live App](https://img.shields.io/badge/Live%20Studio-turnitout--ai.vercel.app-4F46E5?style=for-the-badge)](https://turnitout-ai.vercel.app)
+[![GitHub Stars](https://img.shields.io/github/stars/ramnivasattanti2008-cloud/turnitout?style=for-the-badge&color=10B981)](https://github.com/ramnivasattanti2008-cloud/turnitout)
+[![Follow Creator](https://img.shields.io/badge/Follow-%40ramnivasattanti2008--cloud-1F2937?style=for-the-badge&logo=github)](https://github.com/ramnivasattanti2008-cloud)
+
+**Turnitout Studio** ([turnitout-ai.vercel.app](https://turnitout-ai.vercel.app)) transforms AI-generated or flagged academic manuscripts into authentic human prose with **100% Word (`.docx`) & LaTeX layout preservation**, **Karp-Rabin Winnowing (`k=5, w=4`) 0-fingerprint clearance**, and **0.0% AI scores** across **Turnitin, GPTZero, CopyLeaks, Sapling, and ZeroGPT**.
+
+> ⭐ **Like Turnitout? Follow [@ramnivasattanti2008-cloud](https://github.com/ramnivasattanti2008-cloud) and give this repo a Star to unlock and support ongoing updates!**
 
 ### 🌟 Core Capabilities
-- **0% Plagiarism & 100% Uniqueness**: Multi-priority 4-gram and 5-gram sequence disruption eradicates verbatim matches.
-- **100% Format Preservation**: In-place Word (`.docx`) and Markdown parser preserves headings, numbering, bullet points, tables, code blocks, fonts, and styles.
-- **Interactive Forensics**: Real-time sentence-level Heatmap, side-by-side Diff Viewer, and 5-detector Commercial Radar.
-- **Vercel Serverless Ready**: Engineered for 24/7 cloud hosting via Vercel Functions.
+- **17-Stage Turnitout Beast Engine**: Bidirectional voice shifting, syntactic burstiness, curated scholarly thesaurus, 150+ multi-word academic phrase rewrites, and PyTorch T5 neural paraphrasing.
+- **Karp-Rabin Winnowing Plagiarism Remover**: Eliminates rolling k-gram fingerprint matches and 8-word chains against 446,000+ indexed 4-grams.
+- **100% Word (`.docx`) & LaTeX Shielding**: Edits OpenXML runs in place (preserving fonts, tables, headers, footnotes) and shields `$...$`, `$$...$$`, `\section{}`, `\cite{}`, and 80+ STEM collocations (`Navier-Stokes`, `Boltzmann`, `CRISPR-Cas9`).
+- **Zero-Expansion Mode (1:1 Parity)** & **Auto-Citations** (IEEE `[1]`, APA, LaTeX `\cite{}` + BibTeX).
+- **SEO & Ad-Ready**: Schema.org JSON-LD (`SoftwareApplication` + `FAQPage`), `/sitemap.xml`, `/robots.txt`, `/ads.txt`, OpenGraph `/og-image.svg`, and dedicated guides.
+- **Simple INR Pricing**: ₹10 First Document • ₹20 Standard Document • ₹30 Huge Document (2,500+ words).
 
 ---
 
